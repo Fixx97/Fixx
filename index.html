@@ -1517,7 +1517,7 @@ Tempat へ〜に行きます|Pergi / datang / pulang UNTUK (melakukan sesuatu)|M
 〜たり、〜たり|Dan, dan, dan lain-lain (kegiatan tidak berurutan)|Menyebut beberapa contoh kegiatan, tidak harus berurutan|Kata kerja た形|た形 ＋ り、た形 ＋ り、(…) ＋ します|日本へ行ったり、ラーメンを食べたり、富士山に登ったりします。|Pergi ke Jepang, makan ramen, naik Gunung Fuji, dan lain-lain.`;
 const NP=N32.split("\n").map(l=>{const q=l.split("|");return{n:q[0],a:q[1],u:q[2],fm:q[3],f:q[4],ej:q[5],ei:q[6]}});
 S.nN=10;
-qCfg.g=[["n","🧠 Tebak arti 32"],["d","Daftar 32"],["k","📝 Latihan Ukom"],["s","Soal ＿＿＿"],["r","Rumus"],["c","Contoh 5×"],["h","Hafal rumus"]];
+qCfg.g=[["n","🧠 Tebak arti 32"],["d","Daftar 32"],["k","📝 Latihan Ukom"],["s","Soal ＿＿＿"],["r","Rumus"],["c","Contoh 5×"],["h","Kuasai Rumus"]];
 function nGen(src,cnt){return sh(src).slice(0,cnt).map(p=>{const o=[p.a];for(const x of sh(NP)){if(o.length>=5)break;if(!o.includes(x.a))o.push(x.a)}const f=sh(o);return{p,o:f,k:f.indexOf(p.a)}})}
 const nHd=()=>`<div class="row">${ch("qm",qCfg.g,S.qM.g)}</div>`;
 const nL=t=>`<div class="lb" style="margin-top:8px;font-weight:700;letter-spacing:.05em">${t}</div>`;
@@ -1525,7 +1525,7 @@ function nV(){const z=Z.gn||(Z.gn={qs:nGen(NP,S.nN),i:0,s:0,wr:[],last:null});
  const hd=nHd()+``;
  if(z.i>=z.qs.length){const n=z.qs.length,pc=Math.round(z.s/n*100);return hd+`<div class="res">${pc>=80?"🎉":pc>=60?"👍":"💪"} ${z.s}/${n}</div><div class="lb" style="text-align:center">Nilai ${pc}</div>`+(z.wr.length?`<div class="lb">Yang masih salah (${z.wr.length}):</div>`+z.wr.map(p=>`<div class="fb bad"><b style="font-size:18px">${E(p.n)}</b><br>Arti: <b>${E(p.a)}</b><br><small>${E(p.ej)} — ${E(p.ei)}</small></div>`).join("")+`<button class="go" data-a="nretry">Ulangi yang salah</button>`:"")+`<button class="go" data-a="nagain" style="margin-top:8px">Soal baru</button>`}
  const q=z.qs[z.i];
- return hd+(z.last?`<div class="fb lbx ${z.last.ok?"ok":"bad"}"><b>${z.last.ok?"✅ Benar":"❌ Salah"}</b> · ${E(z.last.t)}<br><small>Contoh: ${E(z.last.e)}</small></div>`:"")+`<div class="lb">Soal ${z.i+1}/${z.qs.length} · benar ${z.s}</div><div class="q"><div class="lb">Apa arti bunpou ini?</div><div class="big" style="font-size:38px">${E(q.p.n)}</div>${nL("DIPASANG SETELAH")}<div style="font-size:17px;font-weight:700;color:var(--ac)">${E(q.p.fm)}</div>${nL("CARA MEMBENTUK")}<div style="font-size:15px">${E(q.p.f)}</div></div>`+q.o.map((l,i)=>`<button class="opt" style="text-align:left;font-size:16px" data-a="na" data-v="${i}">${E(l)}</button>`).join("")}
+ return hd+(z.last?`<div class="fb lbx ${z.last.ok?"ok":"bad"}"><b>${z.last.ok?"✅ Benar":"❌ Salah"}</b> · ${E(z.last.t)}<br><small>Contoh: ${E(z.last.e)}</small></div>`:"")+`<div class="lb">Soal ${z.i+1}/${z.qs.length} · benar ${z.s}</div><div class="q"><div class="lb">Apa arti tata bahasa ini?</div><div class="big" style="font-size:38px">${E(q.p.n)}</div>${nL("DIPASANG SETELAH")}<div style="font-size:17px;font-weight:700;color:var(--ac)">${E(q.p.fm)}</div>${nL("CARA MEMBENTUK")}<div style="font-size:15px">${E(q.p.f)}</div></div>`+q.o.map((l,i)=>`<button class="opt" style="text-align:left;font-size:16px" data-a="na" data-v="${i}">${E(l)}</button>`).join("")}
 function dV(){return nHd()+`<div class="lb">32 bunpou · urutan menghafal: ARTI → dipasang setelah apa → cara membentuk → contoh. Pasangan arti mirip: なければなりません (resmi) ≈ ないといけません (santai); てくれる (orang → saya) ≠ てあげる (saya → orang)</div>`+NP.map((p,i)=>`<div class="fb" style="background:var(--card);border:1px solid var(--bd)"><div class="lb">${i+1}</div><b style="font-size:22px">${E(p.n)}</b>${nL("ARTI")}<div style="font-size:18px;font-weight:700;color:var(--ac2)">${E(p.a)}</div>${nL("DIPAKAI UNTUK")}<div>${E(p.u)}</div>${nL("DIPASANG SETELAH")}<div><b>${E(p.fm)}</b></div>${nL("CARA MEMBENTUK")}<div style="padding:6px 10px;border-radius:10px;border:1px dashed var(--ac);font-size:14px">${E(p.f)}</div>${nL("CONTOH")}<div style="font-size:17px">${E(p.ej)}</div><div style="color:var(--mu);font-size:14px">${E(p.ei)}</div></div>`).join("")}
 A.nn=v=>{S.nN=+v;Z.gn=null};
 A.nagain=()=>{Z.gn=null};
@@ -2132,7 +2132,7 @@ MH.jl=["🧭","Jalur Belajar","Berurutan bab 1–50: pelajari, latih, tes"];
 MH.dg=["📝","Tes Penempatan","Ukur kemampuan dan titik mulai"];
 MH.rp=["📊","Rapor","Kekurangan dan saran belajar"];
 V.jl=()=>{if(Q&&Q.kind!="d")return quiz();const n=next(),G0=grp??Math.floor(Math.max(n,0)/10),done=gB.filter((g,i)=>pass(i)).length;
- return `<div class="lb">${done} dari ${gB.length} bab lulus. ${n<0?"Semua bab selesai.":"Disarankan sekarang: Bab "+num(n)+"."}</div>`+`<div class="row">${[0,1,2,3,4].map(k=>`<button class="chip ${k==G0?"on":""}" data-a="pgrp" data-v="${k}">${k*10+1}–${k*10+10}</button>`).join("")}</div>`+gB.map((g,i)=>Math.floor(i/10)!=G0?"":`<button class="pr node ${pass(i)?"done":i==n?"now":""}" data-n="${num(i)}" data-a="pbab" data-v="${i}"><b>Bab ${num(i)} · ${E(ttl(i))}</b><small>Hafal ${known(i)}% · Nilai tes ${R.t[num(i)]??"–"}</small><i style="width:${known(i)}%"></i></button>${open==i?`<div class="row"><button class="chip" data-a="pgo" data-v="k:${i}">1. Pelajari</button><button class="chip" data-a="pgo" data-v="q:${i}">2. Latih</button><button class="chip on" data-a="ptest" data-v="${i}">3. Tes bab</button></div>`:""}`).join("")};
+ return `<div class="lb">${done} dari ${gB.length} bab lulus. ${n<0?"Semua bab selesai.":"Disarankan sekarang: Bab "+num(n)+"."}</div>`+`<div class="row">${[0,1,2,3,4].map(k=>`<button class="chip ${k==G0?"on":""}" data-a="pgrp" data-v="${k}">${k*10+1}–${k*10+10}</button>`).join("")}</div>`+gB.map((g,i)=>Math.floor(i/10)!=G0?"":`<button class="pr node ${pass(i)?"done":i==n?"now":""}" data-n="${num(i)}" data-a="pbab" data-v="${i}"><b>Bab ${num(i)} · ${E(ttl(i))}</b><small>Dikuasai ${known(i)}% · Nilai tes ${R.t[num(i)]??"–"}</small><i style="width:${known(i)}%"></i></button>${open==i?`<div class="stp"><button data-a="pgo" data-v="k:${i}">Pelajari<small>Kartu</small></button><button data-a="pgo" data-v="q:${i}">Latihan<small>Kuis</small></button><button class="main" data-a="ptest" data-v="${i}">Tes Bab<small>Nilai</small></button></div>`:""}`).join("")};
 V.dg=()=>Q&&Q.kind=="d"?quiz():`<div class="q"><div class="idl">20 soal dari bab 1–50 untuk mencari titik mulai Anda. Jawab tanpa bantuan.</div></div><button class="go" data-a="pdiag">${R.d?"Ulangi tes":"Mulai tes"}</button>${R.d?'<button class="sm wide" data-a="open" data-v="rp">Lihat rapor</button>':""}`;
 V.rp=()=>{const all=new Map(ALL.it.map(c=>[key(c),c])),miss=Object.values(MS).sort((a,b)=>b.n-a.n).map(m=>all.get(m.ck)).filter(Boolean).slice(0,8),low=gB.map((g,i)=>i).filter(i=>R.t[num(i)]!=null&&!pass(i)),n=next();
  return (R.d?`<div class="hs">Hasil tes penempatan: ${R.d.score}%</div>`+R.d.list.map(x=>`<div class="pr"><b>${range(x.s)}: ${x.p}%</b><small>${x.p>=75?"Cukup kuat":x.p>=50?"Perlu diulang":"Lemah, prioritaskan"}</small><i style="width:${x.p}%"></i></div>`).join(""):'<button class="go" data-a="open" data-v="dg">Ikuti tes penempatan</button>')
@@ -2230,7 +2230,7 @@ const groups=()=>gB.map((g,i)=>["b"+i,"Bab "+D.B[i][0],()=>g.it.filter(c=>c.t!="
 const shown=()=>{const G0=groups(),q=find.trim().toLowerCase();let L=q?G0.flatMap(g=>g[2]()):G0.find(g=>g[0]==src)[2]();if(q)L=L.filter(x=>x.join(" ").toLowerCase().includes(q));return [...new Map(L.map(x=>[x[0],x])).values()].slice(0,150)};
 const has=j=>MYL.some(x=>x[0]==j);
 const list=()=>shown().map(x=>`<button class="chip ${has(x[0])?"on":""}" data-a="ptog" data-v="${E(x[0])}" style="font-size:18px">${E(x[0])}<small style="display:block;font-size:10px">${E(x[2].slice(0,18))}</small></button>`).join("")||`<div class="lb">Tidak ditemukan.</div>`;
-V.pk=()=>`<div class="lb">Terpilih: <b>${MYL.length}</b> (disarankan minimal 4)</div>${MYL.length?`<button class="go" data-a="pgo">▶ Hafalkan yang terpilih</button>`:""}
+V.pk=()=>`<div class="lb">Terpilih: <b>${MYL.length}</b> (disarankan minimal 4)</div>${MYL.length?`<button class="go" data-a="pgomy">Pelajari yang terpilih</button>`:""}
 <select id="psrc">${groups().map(g=>`<option value="${g[0]}" ${g[0]==src?"selected":""}>${g[1]}</option>`).join("")}</select>
 <input id="pfind" class="ti" type="search" placeholder="Cari kanji, kana, atau arti" value="${E(find).replace(/"/g,"&quot;")}">
 <div class="row mt"><button class="chip" data-a="pall">Pilih semua yang tampil</button><button class="chip" data-a="pclr">Kosongkan pilihan</button></div><div class="row" id="plist">${list()}</div>`;
@@ -2238,7 +2238,7 @@ const keep=()=>{save("nhMy",MYL);Z={};S.off=0};
 A.ptog=j=>{if(has(j))MYL=MYL.filter(x=>x[0]!=j);else{const x=shown().find(x=>x[0]==j);x&&MYL.push(x.slice(0,3))}keep()};
 A.pall=()=>{shown().forEach(x=>has(x[0])||MYL.push(x.slice(0,3)));keep()};
 A.pclr=()=>{MYL=[];keep()};
-A.pgo=()=>{S.scope="my";Z={};S.off=0;A.open("k")};
+A.pgomy=()=>{S.scope="my";Z={};S.off=0;A.open("k")};
 document.addEventListener("change",e=>{if(e.target.id=="psrc"){src=e.target.value;find="";draw()}});
 document.addEventListener("input",e=>{if(e.target.id=="pfind"){find=e.target.value;document.getElementById("plist").innerHTML=list()}});
 const od=draw;draw=function(){const r=od.apply(this,arguments);if((S.tab=="w"||S.tab=="pk")&&document.getElementById("home").hidden)["sc","dir","mp","rg"].forEach(i=>{const e=document.getElementById(i);if(e)e.style.display="none"});return r};
@@ -2520,7 +2520,6 @@ A.qok=()=>{const z=Z[S.tab];if(z)z.last=null};
 .hero .hh{top:auto!important;bottom:10px;z-index:1;text-shadow:0 1px 4px #000}
 #tb button{box-shadow:none!important}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
-.bn{display:none!important}
 #tb{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 #tb button{flex:1;max-width:120px;border:0;background:none;color:var(--mu);font:600 12px system-ui;padding:4px}
 #tb b{display:block;width:44px;height:30px;margin:0 auto 2px;border-radius:15px;font:700 18px/30px "Hiragino Mincho ProN","Noto Serif JP",serif;transition:background .2s,color .2s}
@@ -2581,7 +2580,6 @@ draw();
 </style>
 <script>try{if(!localStorage.getItem("ffxWashi")){localStorage.setItem("ffxWashi","1");A.setpal("washi");draw()}}catch(_){}</script>
 <style>
-.bn{display:none!important}
 .nv{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
 .nv button{flex:1;max-width:130px;min-height:52px;border:0;background:none;color:var(--mu);font:600 12px inherit;font-family:inherit}
 .nv svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -2595,20 +2593,6 @@ draw();
 .lb,.lg,.tag,.hint{font-size:13px!important}
 @media (min-width:900px){body{max-width:860px!important}#main,#dir,#rg{max-width:720px;margin-left:auto;margin-right:auto}.hg{grid-template-columns:repeat(4,1fr)!important}}
 </style>
-<script>(()=>{
-const I={Belajar:'<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>',Latihan:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',Ujian:'<path d="M6 3h12v18H6zM9 12l2 2 4-4"/>',Cari:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',Pengaturan:'<path d="M4 7h16M4 17h16M9 4v6M15 14v6"/>'};
-const G={Belajar:['k','v','g','b'],Latihan:['t','m','q','j','a','u','x','s'],Ujian:['e','kjb'],Cari:['i'],Pengaturan:['p']};
-const old=v=>v=='kjb'?document.getElementById('kjb'):document.querySelector('.bn [data-v="'+v+'"]');
-const nv=document.createElement('nav'),sh=document.createElement('div');nv.className='nv';sh.className='nvs';sh.hidden=true;
-const go=v=>{sh.hidden=true;const b=old(v);if(b)b.click();mark()};
-const mark=()=>[...nv.children].forEach(n=>n.classList.toggle('on',G[n.dataset.g].some(v=>old(v)&&old(v).classList.contains('on'))));
-for(const g in G){const b=document.createElement('button');b.dataset.g=g;b.innerHTML='<svg viewBox="0 0 24 24">'+I[g]+'</svg>'+g;
-b.onclick=e=>{e.stopPropagation();const L=G[g].filter(old);if(L.length==1)return go(L[0]);const box=document.createElement('div');
-L.forEach(v=>{const c=document.createElement('button');const s=old(v).cloneNode(true);s.querySelectorAll('b').forEach(x=>x.remove());c.textContent=s.textContent;c.onclick=ev=>{ev.stopPropagation();go(v)};box.append(c)});
-sh.replaceChildren(box);sh.hidden=false};nv.append(b)}
-sh.onclick=e=>{e.stopPropagation();if(e.target==sh)sh.hidden=true};
-document.body.append(nv,sh);mark();document.addEventListener('click',()=>setTimeout(mark));
-})()</script>
 <style>
 :root[data-pal="washi"]{--bg:#f7f5ef!important;--card:#ffffff!important;--tx:#14213d!important;--mu:#55617a!important;--ac:#14284b!important;--ac2:#14284b!important;--ok:#1f7a5c!important;--bad:#a33a45!important;--bd:#dcdad2!important;--on:#fff}
 @media (prefers-color-scheme:dark){:root[data-pal="washi"]:not([data-theme="light"]){--bg:#0b1730!important;--card:#132340!important;--tx:#f7f5ef!important;--mu:#aab6cf!important;--ac:#9db8e8!important;--ac2:#9db8e8!important;--ok:#1f7a5c!important;--bad:#a33a45!important;--bd:#283b60!important;--on:#0b1730}}
@@ -2625,4 +2609,33 @@ document.body.append(nv,sh);mark();document.addEventListener('click',()=>setTime
 :root[data-pal="washi"] .nv .on{color:#fff;box-shadow:inset 0 3px #f7f5ef}
 </style>
 <script>try{TH.washi.nm="Navy Profesional";TH.washi.e=PE.washi="◆";if(!localStorage.getItem("ffxNavy")){localStorage.setItem("ffxNavy","1");A.setpal("washi")}draw()}catch(_){}</script>
+<style>#pl,#hi,[data-a="pal"],.row:has(>[data-a="setpal"]),.pb:has([data-a="setpal"])>b{display:none!important}</style>
+<script>(()=>{
+const E=/(?![©®™↔↕▶◀])\p{Extended_Pictographic}[\uFE0F\u200D\p{Emoji_Modifier}]*\s?/gu,L=/[\p{L}\p{N}]/u;
+const clean=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))continue;const v=n.nodeValue.replace(E,'');if(v===n.nodeValue)continue;let h=n.parentElement;const c=h.closest('button,summary,a');if(c)h=c;else if(/^(SPAN|I|B)$/.test(h.nodeName))h=h.parentElement;if(L.test(v)||L.test(h.textContent))n.nodeValue=v;else if(h.nodeName==='BUTTON')h.classList.add('mono')}};
+try{A.setpal('washi');draw()}catch(_){}
+clean(document.body);
+new MutationObserver(()=>clean(document.body)).observe(document.body,{childList:true,subtree:true,characterData:true});
+})()</script>
+<style>:root[data-pal="washi"] .tmb{height:6px!important;background:var(--bd)!important;border-radius:99px;box-shadow:none!important}:root[data-pal="washi"] .tmb i{background:var(--ac)!important;box-shadow:none!important}:root[data-pal="washi"] .tmt{font-size:15px!important;font-weight:600;color:var(--tx)!important;font-variant-numeric:tabular-nums}:root[data-pal="washi"] .tmc{background:var(--card)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;box-shadow:none!important;border-radius:99px!important}:root[data-pal="washi"] .opt{box-shadow:0 1px 3px #14284b14!important;border:1px solid var(--bd)!important;border-radius:12px!important;min-height:52px}:root[data-pal="washi"] .chip{box-shadow:none!important}:root[data-pal="washi"] .face{font-family:-apple-system,"Segoe UI",sans-serif}:root[data-pal="washi"] #main{padding-bottom:96px}</style>
+<style>
+.row:has(>.chip:nth-child(5)){flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;scrollbar-width:none}
+.row:has(>.chip:nth-child(5))>.chip{flex:0 0 auto;white-space:nowrap}
+:root[data-pal] .q .big{font-size:30px!important;line-height:1.35}
+button.spi{font-size:0!important;filter:none!important}
+button.spi::before{content:"";display:inline-block;width:22px;height:22px;vertical-align:middle;background:var(--tx);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11'/%3E%3C/svg%3E")}
+button.spi[data-off]::before{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4zM16 9l6 6M22 9l-6 6'/%3E%3C/svg%3E")}
+.top button.spi::before{background:#fff}
+</style>
+<script>(()=>{const mark=()=>document.querySelectorAll('button').forEach(b=>{const s=b.textContent.trim();if(s==='🔊'||s==='🔇'){b.classList.add('spi');b.toggleAttribute('data-off',s==='🔇');b.setAttribute('aria-label',s==='🔇'?'Suara mati':'Suara')}else b.classList.remove('spi')});
+mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true,characterData:true})})()</script>
+<style>.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 14px}.stp button{min-height:56px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:600 14px inherit;font-family:inherit}.stp small{display:block;font-size:12px;font-weight:400;opacity:.75}.stp .main{background:var(--ac);border-color:var(--ac);color:var(--on,#fff)}</style>
+<script>(()=>{const K='ffxResume';
+try{const v=localStorage.getItem(K);if(v){A.open(v);draw()}}catch(_){}
+const keep=()=>{try{localStorage.setItem(K,HOME?'':S.tab)}catch(_){}};
+document.addEventListener('click',()=>setTimeout(keep));
+document.addEventListener('visibilitychange',keep);addEventListener('pagehide',keep)})()</script>
+<style>:root[data-pal] .big,:root[data-pal] .mid,:root[data-pal] .sent{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif!important;font-weight:500}</style>
+<style>:root:root:root button.spi{font-size:0!important;line-height:0!important;text-shadow:none!important}:root:root button.spk.spi{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;box-shadow:none;border:1px solid var(--bd)}</style>
+<style>:root[data-pal] body,:root[data-pal] body :is(div,span,p,small,b,button,input,select,textarea,summary,h1,h2,h3,td,th,label){font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif!important}button.mono{filter:grayscale(1)}</style>
 </body></html>
